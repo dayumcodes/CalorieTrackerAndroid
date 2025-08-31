@@ -6,6 +6,7 @@ import Constants from 'expo-constants';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useInAppReview } from '../../hooks/useInAppReview';
+import { FeedbackService } from '../../lib/feedback-service';
 
 // You'll need to replace this with your actual hosted Next.js app URL
 // For development, you can use your local network IP address and port
@@ -28,6 +29,11 @@ export default function HomeScreen() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [feedbackStats, setFeedbackStats] = useState<{
+    total: number;
+    byType: Record<string, number>;
+    averageRating: number;
+  } | null>(null);
   const webViewRef = useRef<WebView>(null);
   const insets = useSafeAreaInsets();
   const { triggerReview } = useInAppReview();
@@ -61,6 +67,20 @@ export default function HomeScreen() {
 
     trackAppOpenAndReview();
   }, [triggerReview]);
+
+  // Load feedback stats on app launch
+  useEffect(() => {
+    const loadFeedbackStats = async () => {
+      try {
+        const stats = await FeedbackService.getFeedbackStats();
+        setFeedbackStats(stats);
+      } catch (error) {
+        console.error('Error loading feedback stats:', error);
+      }
+    };
+
+    loadFeedbackStats();
+  }, []);
 
   // Handle back button press for navigation within WebView
   useEffect(() => {
@@ -250,6 +270,19 @@ export default function HomeScreen() {
           </Text>
         </View>
       )}
+
+      {feedbackStats && feedbackStats.total > 0 && (
+        <View style={styles.feedbackStatsContainer}>
+          <Text style={styles.feedbackStatsTitle}>
+            Community Feedback: {feedbackStats.total} submissions
+          </Text>
+          {feedbackStats.averageRating > 0 && (
+            <Text style={styles.feedbackStatsRating}>
+              Average Rating: {feedbackStats.averageRating.toFixed(1)}/5
+            </Text>
+          )}
+        </View>
+      )}
     </View>
   );
 }
@@ -304,5 +337,26 @@ const styles = StyleSheet.create({
     color: 'blue',
     textDecorationLine: 'underline',
     marginTop: 20,
+  },
+  feedbackStatsContainer: {
+    position: 'absolute',
+    bottom: 20,
+    left: 20,
+    right: 20,
+    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+    padding: 15,
+    borderRadius: 10,
+    alignItems: 'center',
+  },
+  feedbackStatsTitle: {
+    color: 'white',
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  feedbackStatsRating: {
+    color: 'white',
+    fontSize: 12,
+    opacity: 0.8,
+    marginTop: 5,
   },
 });
