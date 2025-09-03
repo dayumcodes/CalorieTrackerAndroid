@@ -2,7 +2,7 @@
   "expo": {
     "name": "Calorie Tracker",
     "slug": "calorie-tracker",
-    "version": "1.0.10",
+    "version": "1.0.11",
     "orientation": "portrait",
     "icon": "./assets/images/adaptive-icon.png",
     "scheme": "calorietracker",
@@ -16,7 +16,7 @@
     },
     "android": {
       "package": "com.calorietracker.app",
-      "versionCode": 12,
+      "versionCode": 13,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
