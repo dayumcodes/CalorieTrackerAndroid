@@ -59,7 +59,11 @@
           "icon": "./assets/images/favicon.png",
           "color": "#ffffff"
         }
-      ]
+      ],
+      ["react-native-google-mobile-ads", {
+        "android_app_id": "ca-app-pub-4555788771065391~8921204136"
+      }]
+    
     ],
     "experiments": {
       "typedRoutes": true

@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useInAppReview } from '../../hooks/useInAppReview';
 import { FeedbackService } from '../../lib/feedback-service';
+import NativeAdCard from '@/components/ads/NativeAdCard';
 
 // You'll need to replace this with your actual hosted Next.js app URL
 // For development, you can use your local network IP address and port
@@ -233,6 +234,9 @@ export default function HomeScreen() {
       ]}
     >
       <StatusBar style="auto" />
+      
+      {/* Ad banner (test ad unit) */}
+      <NativeAdCard />
       
       <WebView
         ref={webViewRef}
