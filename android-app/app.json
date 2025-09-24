@@ -2,7 +2,7 @@
   "expo": {
     "name": "Calorie Tracker",
     "slug": "calorie-tracker",
-    "version": "1.1.0",
+    "version": "1.1.4",
     "orientation": "default",
     "icon": "./assets/images/adaptive-icon.png",
     "scheme": "calorietracker",
@@ -16,7 +16,7 @@
     },
     "android": {
       "package": "com.calorietracker.app",
-      "versionCode": 16,
+      "versionCode": 20,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
@@ -27,7 +27,8 @@
         "NOTIFICATIONS",
         "VIBRATE",
         "RECEIVE_BOOT_COMPLETED",
-        "SCHEDULE_EXACT_ALARM"
+        "SCHEDULE_EXACT_ALARM",
+        "com.google.android.gms.permission.AD_ID"
       ],
       "edgeToEdgeEnabled": true
     },
